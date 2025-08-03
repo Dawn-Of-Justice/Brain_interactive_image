@@ -1,0 +1,328 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    width: 90%;
+}
+
+.brain-svg {
+    flex: 2; /* Takes up 2/3 of the space */
+    min-width: 300px;
+}
+
+.controls {
+    flex: 1; /* Takes up 1/3 of the space */
+    min-width: 200px;
+}
+
+.controls h1 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #0056b3;
+}
+
+.controls ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.controls li {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background-color: #e9ecef;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    font-weight: 500;
+}
+
+.controls li:hover {
+    background-color: #dbe4f0;
+}
+
+.controls li.active {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Style for the SVG paths */
+#Color_Fields path {
+    transition: fill 0.3s ease-in-out;
+}
+
+/* Description box styles */
+.description-box {
+    position: fixed;
+    background: white;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    max-width: 250px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: all 0.3s ease-in-out;
+}
+
+.description-box.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.description-box h3 {
+    margin: 0 0 8px 0;
+    color: #0056b3;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.description-box p {
+    margin: 0 0 8px 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #555;
+}
+
+.description-box .connection-info {
+    margin-bottom: 8px;
+    padding: 4px 8px;
+    background-color: #f0f2f5;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.description-box .connection-info small {
+    color: #666;
+    font-size: 0.75rem;
+}
+
+.description-box .close-btn {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #999;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.description-box .close-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+/* Connecting line styles */
+.connecting-line {
+    position: fixed;
+    height: 2px;
+    background: linear-gradient(to right, #007bff, #ffcc00);
+    transform-origin: left center;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+.connecting-line.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Connection point dot styles */
+.connection-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #ff4444;
+    border: 2px solid white;
+    border-radius: 50%;
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.connection-dot.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Add subtle animation to the connecting line */
+.connecting-line.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Enhanced hover effects for brain parts */
+#cerebrum:hover, #cerebellum:hover, #thalamus:hover, #brainstem:hover {
+    filter: brightness(1.1);
+    transition: filter 0.2s ease;
+}
+
+/* Responsive design for description box */
+@media (max-width: 768px) {
+    .description-box {
+        max-width: 200px;
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+    
+    .description-box h3 {
+        font-size: 1rem;
+    }
+    
+    .description-box p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Enhanced animations and interactive elements */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 5px #ffcc00; }
+    50% { box-shadow: 0 0 20px #ffcc00, 0 0 30px #ffcc00; }
+    100% { box-shadow: 0 0 5px #ffcc00; }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.fun-fact-box {
+    animation: slideInRight 0.3s ease-out;
+}
+
+.description-box.active {
+    animation: bounce 0.6s ease-out;
+}
+
+.controls li:hover {
+    animation: glow 1s infinite;
+    transform: translateX(5px);
+    transition: transform 0.3s ease;
+}
+
+.controls li.active {
+    animation: glow 1s infinite;
+    background: linear-gradient(135deg, #ffcc00, #ff9900);
+    transform: scale(1.05);
+}
+
+/* Interactive button styles */
+.description-box button {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.description-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.description-box button:active {
+    transform: translateY(0);
+}
+
+/* Connecting line enhancement */
+.connecting-line.active {
+    animation: drawLine 0.5s ease-out;
+}
+
+@keyframes drawLine {
+    from { width: 0; }
+    to { width: var(--line-width); }
+}
+
+/* Connection dot enhancement */
+.connection-dot.active {
+    animation: dotPulse 0.8s ease-out;
+}
+
+@keyframes dotPulse {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.5); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes achievementPop {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    15% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    30% { transform: translate(-50%, -50%) scale(1); }
+    85% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+}
+
+/* Add brain part hover effects */
+#cerebrum:hover, #cerebellum:hover, #thalamus:hover, #brainstem:hover {
+    filter: brightness(1.1);
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+/* Enhanced responsive design */
+@media (max-width: 768px) {
+    .fun-fact-box {
+        width: 250px !important;
+        top: 10px !important;
+        right: 10px !important;
+        font-size: 12px;
+    }
+    
+    .controls li {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
